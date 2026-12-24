@@ -15,7 +15,7 @@
   <!-- =========================================================
        LEFT SIDEBAR (Fixed 228px on Desktop, Slide-Over on Mobile)
        ========================================================= -->
-  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[228px] shrink-0 bg-sidebar text-slate-300 flex flex-col h-screen transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out border-r border-white/10">
+  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[228px] shrink-0 bg-sidebar text-slate-300 flex flex-col h-screen transform -translate-x-full lg:translate-x-0 transition-[transform,visibility] duration-200 ease-out border-r border-white/10">
     <!-- Brand Logo Header -->
     <div class="h-16 px-5 flex items-center justify-between border-b border-white/[0.08] shrink-0">
       <button onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
@@ -196,7 +196,7 @@
         <span id="sp-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
         <span class="font-bold text-[13.5px]">Demo Softphone</span>
       </div>
-      <button onclick="closeSoftphone()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close softphone" onclick="closeSoftphone()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="p-4 space-y-3 text-[13px]">
       <div>
@@ -247,7 +247,7 @@
           <div class="w-8 h-8 rounded-lg bg-primary-soft text-primary flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></div>
           <h3 class="text-[16px] font-bold text-slate-900">Compose Sales Email</h3>
         </div>
-        <button onclick="closeEmailComposer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close email composer" onclick="closeEmailComposer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="handleSendEmail(event)" class="p-5 space-y-3.5 text-[13px]">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -289,7 +289,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="px-5 py-4 bg-gradient-to-r from-primary to-indigo-600 text-white flex items-center justify-between">
         <div class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i><h3 class="font-bold text-[15.5px]">Convert Lead to Deal</h3></div>
-        <button onclick="closeConvertLeadModal()" class="p-1 rounded-lg text-white/70 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close lead conversion" onclick="closeConvertLeadModal()" class="p-1 rounded-lg text-white/70 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="convert-lead-form" onsubmit="handleConvertLeadSubmit(event)" class="p-5 space-y-3.5 text-[13px]"></form>
     </div>
@@ -302,7 +302,7 @@
     <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-[16px] font-bold text-slate-900 flex items-center gap-2"><i data-lucide="receipt" class="w-5 h-5 text-amber-500"></i> Quick Quote Builder</h3>
-        <button onclick="closeQuoteModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close quote builder" onclick="closeQuoteModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="quote-modal-body" class="p-5 space-y-4 max-h-[78vh] overflow-y-auto text-[13px]"></div>
     </div>
@@ -315,7 +315,7 @@
     <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 id="doc-preview-title" class="text-[16px] font-bold text-slate-900">Document Preview</h3>
-        <button onclick="closeDocPreviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close document preview" onclick="closeDocPreviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="doc-preview-body" class="p-6 bg-slate-50 max-h-[70vh] overflow-y-auto"></div>
       <div id="doc-preview-footer" class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center justify-end gap-2.5"></div>
@@ -338,7 +338,7 @@
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 id="crud-modal-title" class="text-[16px] font-bold text-slate-900">Add Record</h3>
-        <button onclick="closeCrudModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close record form" onclick="closeCrudModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="crud-form" onsubmit="handleCrudSubmit(event)" class="p-5 space-y-4 max-h-[75vh] overflow-y-auto"></form>
     </div>
@@ -354,7 +354,7 @@
         <span id="drawer-subtitle" class="text-[11px] font-semibold uppercase tracking-wider text-primary">Record Details</span>
         <h3 id="drawer-title" class="text-[17px] font-bold text-slate-900 mt-0.5">Details</h3>
       </div>
-      <button onclick="closeDetailDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close record details" onclick="closeDetailDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div id="drawer-body" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
     <div id="drawer-footer" class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2.5 shrink-0"></div>
@@ -385,7 +385,7 @@
   <div id="pro-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="p-6 bg-gradient-to-br from-[#161433] via-[#312E81] to-primary text-white relative">
-        <button onclick="closeProModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close plan options" onclick="closeProModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-semibold mb-3"><i data-lucide="crown" class="w-3.5 h-3.5"></i> HEROES CRM ENTERPRISE</span>
         <h3 class="text-xl font-bold">Supercharge Your Revenue Team</h3>
         <p class="text-[13px] text-indigo-100 mt-1">AI deal scoring, automated cadences, unlimited custom reports, and priority SLA support.</p>
@@ -415,7 +415,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-[15.5px] font-bold text-slate-900 flex items-center gap-2"><i data-lucide="keyboard" class="w-4 h-4 text-primary"></i> Keyboard Shortcuts</h3>
-        <button onclick="closeShortcutsModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close keyboard shortcuts" onclick="closeShortcutsModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="p-5 space-y-2.5 text-[13px]">
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span>Open Command Palette</span><kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px]">⌘K / Ctrl+K</kbd></div>
