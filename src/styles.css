@@ -63,7 +63,11 @@ html, body {
 }
 
 .svg-ring-progress { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.drawer-slide { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.drawer-slide { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s; }
+.drawer-slide.translate-x-full { visibility: hidden; }
+@media (width < 64rem) {
+  #app-sidebar.-translate-x-full { visibility: hidden; }
+}
 
 @media print {
   aside, header, #softphone-widget, #toast-container { display: none !important; }
