@@ -1,6 +1,6 @@
 # Heroes CRM Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend CRM responsif untuk menampilkan pipeline penjualan, leads, kontak, aktivitas, kalender, laporan, dan forecast. Demo bisa dibuka tanpa akun atau backend.
 
